@@ -1,0 +1,7 @@
+.DS_Store
+*.xcodeproj/
+*.ipa
+*.p12
+*.mobileprovision
+*.p8
+.env

@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "feed": "colins-calculus",
+  "updated": "2026-11-30",
+  "base": "https://colins-calculus.mikegyver.workers.dev",
+  "lessons": [
+    {
+      "episode": 1,
+      "date": "2026-11-09",
+      "title": "How fast is it changing?",
+      "body": "Hi, I'm Colin! Here's a secret: calculus is just asking how fast something is changing. Picture a balloon blowing up. At first it grows slow, then faster and faster. Calculus measures that speedup, moment by moment. That speedup has a name in calculus: it is called a derivative. Just remember the balloon. Every time something speeds up or slows down, calculus is the math that keeps score. Here's another one: look at a car's speedometer. When the needle climbs, the car is speeding up, and calculus can tell you exactly how fast the needle is moving at any single second. That is the whole trick.",
+      "practice": {
+        "question": "if your bike rolls ten meters in two seconds, how fast are you going? And here is a harder one: if it rolls twenty meters in four seconds, is it faster, slower, or the same?",
+        "answer": "5 meters per second. And the same speed for the harder one: 20 meters in 4 seconds is also 5 meters per second."
+      },
+      "video": "videos/calculus-lab-2026-11-09.mp4",
+      "audio": "audio/audio-2026-11-09.mp3"
+    },
+    {
+      "episode": 2,
+      "date": "2026-11-09",
+      "title": "How steep is the hill?",
+      "body": "Hi, I'm Colin! Yesterday we learned calculus asks how fast something changes. Today, let's feel it with our feet. Picture riding your bike up a hill. A gentle hill feels easy, a steep hill burns your legs. So how do we measure steepness? We count. Count the steps up, and count the steps forward. That number is called the slope. Slope is just up steps divided by forward steps. Now try two hills. Hill A climbs three steps up over six steps forward. Hill B climbs three steps up over three steps forward. Which hill is steeper? Hill B, because it packs the same climb into half the distance. Steepness is up per forward step. And here is the magic: slope is a derivative in disguise, it tells you how fast height changes as you move.",
+      "practice": {
+        "question": "draw two hills and count the up steps and forward steps. Here is a harder one: can you draw a hill with a slope of exactly one third?",
+        "answer": "Yes. A slope of one third is 1 step up for every 3 steps forward. For example, 2 steps up over 6 steps forward."
+      },
+      "video": "videos/calculus-lab-2026-11-09-ep2.mp4",
+      "audio": "audio/audio-2026-11-09-ep2.mp3"
+    },
+    {
+      "episode": 3,
+      "date": "2026-11-10",
+      "title": "Getting closer and closer",
+      "body": "Hi, I'm Colin! Today I will show you the sneakiest idea in calculus. It is called a limit. Imagine walking toward a wall, and every step you take is half the distance left. First you go halfway. Then half of what is left. Then half again. You keep getting closer, but do you ever touch the wall? Nope! Not if you keep cutting the distance in half forever. But here is the cool part. Even though you never arrive, you know exactly where you are headed. You are headed right to the wall. That is a limit, the place you keep getting closer to, even if you never quite touch it. Calculus uses limits to peek at what happens right at the edge.",
+      "practice": {
+        "question": "Start with one whole pizza. Eat half, then half of what is left, then half again. After five bites, how much pizza is left? Try it and find out how close you get to zero.",
+        "answer": "1/32 of the pizza is left. Each bite halves what is left: 1/2, 1/4, 1/8, 1/16, then 1/32."
+      },
+      "video": "videos/calculus-lab-2026-11-10.mp4",
+      "audio": "audio/audio-2026-11-10.mp3"
+    },
+    {
+      "episode": 4,
+      "date": "2026-11-11",
+      "title": "Adding up tiny pieces",
+      "body": "Hi, I'm Colin! Today we add up a bunch of tiny pieces, and it feels like magic. Picture a wiggly curve on graph paper, with little squares under it. If you count the squares, you are measuring the area under the curve. But the curve is curvy, so some squares are only partly filled, and counting gets messy. Here is the clever trick. Make the squares tinier and tinier. Cut each square into four, then cut those into four again. The tinier the pieces, the closer your count gets to the real area. Keep shrinking them forever, and your answer gets perfect. That is an integral, a fancy name for adding up tiny pieces to get a whole. Calculus is full of integrals like this.",
+      "practice": {
+        "question": "Draw a triangle on graph paper and count the squares inside it. Then use the rule for a triangle, base times height divided by two. Do your two answers match? Try it and see!",
+        "answer": "Yes, they match. Counting the squares, including the part-squares, gives the same area as base times height divided by two."
+      },
+      "video": "videos/calculus-lab-2026-11-11.mp4",
+      "audio": "audio/audio-2026-11-11.mp3"
+    },
+    {
+      "episode": 5,
+      "date": "2026-11-12",
+      "title": "The area under a speed graph is distance",
+      "body": "Hi, I'm Colin! Yesterday we counted tiny squares to measure the area under a curve. Today comes the big payoff. Imagine a speed graph, a line that shows how fast you are going at every second. Now picture the area under that line. Here is the secret. That area is not just a shape. It is the distance you traveled. If you ride your bike at a steady speed for ten seconds, the graph is a flat line, and the area under it is a rectangle. Speed times time equals distance, and that is the area of the rectangle. But if you speed up, the line climbs, and the area still adds up every tiny bit of distance you covered. So a speed graph hides your whole journey inside its area. That is one of the biggest ideas in calculus.",
+      "practice": {
+        "question": "Walk for ten seconds, count your steps, and guess the distance from your speed. Then measure it. Did your guess match?",
+        "answer": "Your speed times 10 seconds should match the distance you measured. The area under your speed graph is the distance you traveled."
+      },
+      "video": "videos/calculus-lab-2026-11-12.mp4",
+      "audio": "audio/audio-2026-11-12.mp3"
+    },
+    {
+      "episode": 6,
+      "date": "2026-11-13",
+      "title": "Calculus in Dad's world",
+      "body": "Hi, I'm Colin! Yesterday we learned that the area under a speed graph is the distance you traveled. Today, calculus shows up in my dad's world, with satellites flying over our backyard. When a satellite races toward us, its radio signal sounds a little higher than it should. Then as it zooms past and flies away, the pitch slides down lower and lower. That slide is called the Doppler shift. Here is the cool part. The pitch is changing every second, and how fast the pitch changes is a rate of change. That is exactly what a derivative measures. The steepest slide happens when the satellite is overhead, flying past us the fastest. So my dad can listen to that slide and know the satellite is closest. Calculus is not just in textbooks. It is humming in the sky above us.",
+      "practice": {
+        "question": "Hum one note, then slide it down, then quickly down. Which slide felt steeper? That steeper slide is a bigger rate of change!",
+        "answer": "The quick slide down. It changes pitch faster, so it has the bigger rate of change."
+      },
+      "video": "videos/calculus-lab-2026-11-13.mp4",
+      "audio": "audio/audio-2026-11-13.mp3"
+    },
+    {
+      "episode": 7,
+      "date": "2026-11-14",
+      "title": "How fast does a square grow?",
+      "body": "Hi, I'm Colin! Let's play with a square. Imagine a square with sides one step long. Its area is one little tile. Now make each side grow to two steps. The area is four tiles, not two! Grow it to three steps and the area is nine tiles. One, four, nine. See the pattern? Each time the side grows by one step, the area jumps by a bigger and bigger chunk. From one to four is three extra tiles. From four to nine is five extra tiles. Three, five, then seven, then nine. The jumps are odd numbers, and they keep growing! That jump is the rate of change, and calculus has a name for it: the derivative. The derivative of a square's area tells you how fast the area grows as the side grows.",
+      "practice": {
+        "question": "Draw a square with sides four steps long. Count its tiles, then grow it to five steps. How many new tiles did you add?",
+        "answer": "9 new tiles. The 4 by 4 square has 16 tiles, the 5 by 5 has 25, and 25 minus 16 is 9, the next odd number."
+      },
+      "video": "videos/calculus-lab-2026-11-14.mp4",
+      "audio": "audio/audio-2026-11-14.mp3"
+    },
+    {
+      "episode": 8,
+      "date": "2026-11-15",
+      "title": "The derivative and the integral undo each other",
+      "body": "Hi, I'm Colin! Yesterday we saw a square's area grow fast. Today let's go backwards and forwards. Imagine a bathtub filling up. The water level rises a bit every second. That little rise each second is the rate of change, and calculus calls it the derivative. Now flip it around. If you know how fast the water is pouring in every second, you can add up all those little pours to find how full the tub is. Adding up tiny pieces like that is called an integral. Here is the magic trick. The derivative and the integral undo each other, like adding and subtracting, like folding a paper airplane. Take the derivative of the water level and you get the pour rate. Take the integral of the pour rate and you get the water level back. Calculus is a round trip!",
+      "practice": {
+        "question": "A hose pours two cups of water into a tub every minute. How many cups fill the tub after five minutes?",
+        "answer": "10 cups. Two cups a minute for five minutes is 2 times 5."
+      },
+      "video": "videos/calculus-lab-2026-11-15.mp4",
+      "audio": "audio/audio-2026-11-15.mp3"
+    },
+    {
+      "episode": 9,
+      "date": "2026-11-16",
+      "title": "The rate of the rate",
+      "body": "Hi, I'm Colin! Yesterday we learned that a derivative and an integral undo each other, like a round trip. Today we climb one level higher. Imagine a rocket blasting off. First it creeps upward, then it zooms, then it screams skyward. Its speed is growing, and the growth itself is growing too. That is the secret. Speed is the rate of change of distance, and acceleration is the rate of change of speed. Calculus calls it the second derivative, the derivative of the derivative. It tells you not just how fast you are going, but how fast your fastness is changing. Feel it on a swing. Pumping harder and harder makes each push add more speed than the last.",
+      "practice": {
+        "question": "A toy car speeds up by two miles per hour every second. It starts at zero miles per hour. How fast is it going after five seconds? Work it out and tell me what you get.",
+        "answer": "10 miles per hour. Two miles per hour faster every second for five seconds is 2 times 5."
+      },
+      "video": "videos/calculus-lab-2026-11-16.mp4",
+      "audio": "audio/audio-2026-11-16.mp3"
+    },
+    {
+      "episode": 10,
+      "date": "2026-11-17",
+      "title": "The Shrinking Corner",
+      "body": "Hi, I'm Colin! Today we shrink a square and watch a corner melt away. Start with a square three tiles on each side. Grow it by one whole step. You add a strip on the right, three tiles, a strip on top, three more, plus one tiny corner tile. Seven new tiles, and the square is four by four. Now grow it by only half a step. Each strip is one and a half tiles, the corner just one quarter of a tile. Grow by a tenth, and the corner is one hundredth of a tile. See the pattern? Shrink the step ten times, the strips shrink ten times, but the corner shrinks a hundred times. It melts away to nothing. That is a limit, what things approach as the step gets tiny.",
+      "practice": {
+        "question": "A square four tiles wide grows by half a step. How many new tiles does it need? Tell me what you get.",
+        "answer": "4 and a quarter tiles. Two strips of 4 times a half, that is 4, plus the little corner, a half times a half, that is a quarter."
+      },
+      "video": "videos/calculus-lab-2026-11-17.mp4",
+      "audio": "audio/audio-2026-11-17.mp3"
+    },
+    {
+      "episode": 11,
+      "date": "2026-11-18",
+      "title": "The top of the hill is flat",
+      "body": "Hi, I'm Colin! Picture a roller coaster climbing a giant hill. On the way up, the track tilts up, so the slope is positive. At the very tippy top, for one blink, the track is flat. Then it dives down, and the slope turns negative. That flat blink is the secret. When a curve reaches its highest point, its slope is exactly zero. Mathematicians call that spot a maximum, a very cool calculus trick. Now picture a ball thrown straight up. While it rises, its speed is positive. At the very top, its speed hits zero for one instant, then gravity pulls it back down. So find where the speed is zero, and you have found the top. That is how rockets find their best spots.",
+      "practice": {
+        "question": "A toy car rolls up a ramp and stops at the very top. What is the slope right there, and is the car at its highest point or its lowest?",
+        "answer": "The slope is zero, and the car is at its highest point."
+      },
+      "video": "videos/calculus-lab-2026-11-18.mp4",
+      "audio": "audio/audio-2026-11-18.mp3"
+    },
+    {
+      "episode": 12,
+      "date": "2026-11-19",
+      "title": "The rim tells you how fast the circle grows",
+      "body": "Hi, I'm Colin! Blow up a round balloon and watch the circle grow. The bigger it gets, the faster its area grows, and here is the wild part. The speed the area grows is exactly the length of the rim around it. Mathematicians call that rim the circumference, and this is the rule. When the radius grows by one tiny step, the new area is a thin ring around the edge, and that ring is as long as the rim. So the growth rate of the area is the circumference. Picture a circle with a radius of three steps. Its rim is about nineteen steps long, so its area grows by about nineteen little squares each step. Double the radius, and the rim doubles too, so the area grows twice as fast. That is a derivative in disguise.",
+      "practice": {
+        "question": "A circle has a rim of about thirty one steps. How fast is its area growing when the radius grows one step? Tell me what you get.",
+        "answer": "About 31 little squares per step. The area grows as fast as the rim is long."
+      },
+      "video": "videos/calculus-lab-2026-11-19.mp4",
+      "audio": "audio/audio-2026-11-19.mp3"
+    },
+    {
+      "episode": 13,
+      "date": "2026-11-20",
+      "title": "The steepest spot on the hill",
+      "body": "Hi, I'm Colin! Picture a roller coaster climbing a hill, then curving over the top. On the way up, the track gets steeper and steeper. Near the top, it starts to flatten out. Somewhere in between sits one exact spot where the track is steepest of all. That spot has a special name. It is called an inflection point, the place where the slope stops growing and starts shrinking. The slope is how fast the height is changing. Before that spot, the slope keeps growing. After it, the slope starts shrinking. The steepest moment hides right where the curve bends the other way.",
+      "practice": {
+        "question": "Draw a smooth S shaped curve on paper, like a hill that flattens, then dips. Mark the spot where it looks steepest. Then check, does the curve bend one way before that spot and the other way after it? That bend flip is your inflection point, and you found it with just your eyes.",
+        "answer": "Yes. The steepest spot is exactly where the bend flips, the inflection point."
+      },
+      "video": "videos/calculus-lab-2026-11-20.mp4",
+      "audio": "audio/audio-2026-11-20.mp3"
+    },
+    {
+      "episode": 14,
+      "date": "2026-11-21",
+      "title": "The cube's secret",
+      "body": "Hi, I'm Colin! Yesterday we found out that the rim of a circle tells you how fast its area grows. Today, let's go one dimension bigger — a cube! Picture a cube growing, one tiny layer at a time, like a snowball made of boxes. Each new layer wraps all six faces, like gift wrap hugging a present. So the speed of the volume, how fast the inside grows, is just the surface area! That speed has a fancy name: the derivative of the volume. Here's the magic pattern. The circle's area grew by its rim. The square's area grew by its sides. The cube's volume grows by its surface. The edge of a shape tells you how fast the inside grows!",
+      "practice": {
+        "question": "A cube has a side of four blocks. First, what is its surface area? Next, what is its volume? And which of those two numbers tells you how fast the volume grows? Give it a try, and I'll see you tomorrow!",
+        "answer": "Surface area 96, volume 64. The surface area, 96, is the number that tells you how fast the volume grows."
+      },
+      "video": "videos/calculus-lab-2026-11-21.mp4",
+      "audio": "audio/audio-2026-11-21.mp3"
+    },
+    {
+      "episode": 15,
+      "date": "2026-11-22",
+      "title": "The function that grows exactly as fast as it is big",
+      "body": "Hi, I'm Colin! Here is some calculus magic. Imagine a tiny germ that doubles every hour. One becomes two, two become four, four become eight. It grows faster and faster, because the bigger it gets, the more doubles. Here is the wild part. The speed of the growth is always exactly the size of the pile itself. A pile ten germs big grows by ten germs an hour, and a pile a hundred germs big grows by a hundred germs an hour. Mathematicians call a curve that grows exactly as fast as it is big the exponential, and the number behind it is e, about two point seven one eight. It shows up in bank money, in popping popcorn, even in spreading rumors. The derivative of the exponential is itself, which means the slope is the height, forever.",
+      "practice": {
+        "question": "Start with one penny that doubles every day. How many pennies after ten days? Grab a calculator and watch it explode!",
+        "answer": "1,024 pennies. One penny doubling every day for ten days is 2 to the power of 10."
+      },
+      "video": "videos/calculus-lab-2026-11-22.mp4",
+      "audio": "audio/audio-2026-11-22.mp3"
+    },
+    {
+      "episode": 16,
+      "date": "2026-11-23",
+      "title": "The power rule",
+      "body": "Hi, I'm Colin! Remember how a square's area grows? Its slope is two times its side. And a cube's volume? Its slope is three times its side squared. Look at the pattern. The little number on top, the exponent, jumps down in front. Two for a square, three for a cube. So what is the slope for x to the fourth power? Four times x cubed! And for x to the fifth? Five times x to the fourth! Mathematicians call this the power rule, and it works for every power you can dream up. The exponent is a secret code, and the derivative reads it out loud. Now you can predict a slope you have never drawn.",
+      "practice": {
+        "question": "If the slope of x to the fourth is four times x cubed, what is the slope when x equals two? Four times eight is thirty-two. Now predict the slope of x to the sixth when x equals one!",
+        "answer": "6. The slope of x to the sixth is 6 times x to the fifth, and at x equals 1 that is 6 times 1, which is 6."
+      },
+      "video": "videos/calculus-lab-2026-11-23.mp4",
+      "audio": "audio/audio-2026-11-23.mp3"
+    },
+    {
+      "episode": 17,
+      "date": "2026-11-24",
+      "title": "Zooming in: every curve looks straight up close",
+      "body": "Hi, I'm Colin! Grab a magnifying glass and zoom way in on any curvy line. A hill, a slide, the curve of a balloon growing. Zoom closer... closer... and guess what? The curve turns straight! Up close, every wiggly line looks like a tiny straight ramp. That is the secret trick of calculus. A curve is just a crowd of tiny straight pieces, and each piece has a slope you can measure. So when a problem looks too curvy to solve, zoom in. Find the little straight piece. Its slope is the answer, right there, right now. Mathematicians call this local linearity, and it is why the derivative works at all. A curve is never really a curve. It is a thousand tiny straight lines holding hands.",
+      "practice": {
+        "question": "Sketch a big curvy hill. Pick a spot, zoom in with your finger, and draw the tiny straight line you see. What is its slope? Steeper than you thought, or gentler than you guessed?",
+        "answer": "Whatever your little straight line measures, that slope is the derivative right there. Every curve is straight up close."
+      },
+      "video": "videos/calculus-lab-2026-11-24.mp4",
+      "audio": "audio/audio-2026-11-24.mp3"
+    },
+    {
+      "episode": 18,
+      "date": "2026-11-25",
+      "title": "The wave that draws its own slope",
+      "body": "Hi, I'm Colin! Picture a wave rolling across the sea, up, down, up, down, smooth as a slide. Now here is a wild secret. If you measure how steep that wave is at every single point, and you draw all those steepnesses as a new wave, you get... another wave! The slope of a sine wave is a cosine wave. It is the same shape, just shifted sideways a little, like the wave took one step to the left. And if you take the slope of THAT wave, you get the first wave back, flipped upside down. Around and around it goes, forever. Mathematicians call these the trigonometric derivatives, and they are why waves are so special in calculus. A wave knows its own slope.",
+      "practice": {
+        "question": "Draw a wavy line. At the very top, the slope is flat, zero. Halfway down, the slope is steepest. Can you sketch the slope wave underneath it?",
+        "answer": "Your slope wave is a cosine wave. It is zero at the top of the wave and steepest halfway down."
+      },
+      "video": "videos/calculus-lab-2026-11-25.mp4",
+      "audio": "audio/audio-2026-11-25.mp3"
+    },
+    {
+      "episode": 19,
+      "date": "2026-11-26",
+      "title": "A rate inside a rate",
+      "body": "Hi, I'm Colin! Picture a puddle spreading on the sidewalk after a rainstorm. Its edge creeps outward, one centimeter every single second. Now here is the fun question. How fast is the puddle's area growing? Remember, the rim of a circle tells you how fast its area grows. But now the rim itself is moving! So you multiply two rates together. The rim, times how fast the edge moves. When the puddle is ten centimeters across from the middle to the edge, its rim is about sixty three centimeters long. Times one centimeter per second, that is about sixty three square centimeters of new puddle every second. And the bigger the puddle gets, the faster its area grows. Mathematicians call this the chain rule. A rate hiding inside another rate.",
+      "practice": {
+        "question": "A puddle has a radius of five centimeters, and its edge moves outward two centimeters every second. How fast is its area growing?",
+        "answer": "About 63 square centimeters every second. The rim is about 31 centimeters long, times 2 centimeters per second."
+      },
+      "video": "videos/calculus-lab-2026-11-26.mp4",
+      "audio": "audio/audio-2026-11-26.mp3"
+    },
+    {
+      "episode": 20,
+      "date": "2026-11-27",
+      "title": "The average speed promise",
+      "body": "Hi, I'm Colin! Here's a promise calculus makes that sounds like magic. Imagine you ride your bike ten miles, and the whole ride takes exactly one hour. Your speed goes up and down the whole time. Sometimes you zoom, sometimes you crawl up a hill. But calculus promises this. At some moment during that ride, your speedometer said exactly ten miles per hour. Not faster, not slower. Exactly ten. Why? Think about it. If you were always slower than ten, you could never finish ten miles in one hour. And if you were always faster, you would have finished early. So somewhere in the middle, you must have crossed ten exactly. That crossing point is guaranteed, and mathematicians call it the mean value theorem. It says the average slope of a trip is a slope you actually had, somewhere along the way.",
+      "practice": {
+        "question": "A car drives ninety miles in one and a half hours. What speed did the dashboard show at least once during the trip?",
+        "answer": "60 miles per hour. Ninety miles in an hour and a half averages 60, so the dashboard showed 60 at least once."
+      },
+      "video": "videos/calculus-lab-2026-11-27.mp4",
+      "audio": "audio/audio-2026-11-27.mp3"
+    },
+    {
+      "episode": 21,
+      "date": "2026-11-28",
+      "title": "Optimization: the biggest box",
+      "body": "Hi, I'm Colin! Here's a puzzle calculus cracks wide open. You have a flat square sheet of cardboard to fold into an open box. You cut a little square out of each corner, then fold the flaps up. But how big should those corner squares be? Cut tiny ones and the box is wide but shallow. Cut huge ones and it is tall but tiny inside. Somewhere in between is the biggest box of all. Here's the trick. The box's volume is a curve, and the biggest box sits right at the top. And what did we learn about the top of a hill? The slope there is zero, flat for a moment. So calculus hunts for the spot where the slope of the volume curve hits zero. That spot is the answer. Mathematicians call this optimization, finding the best possible size.",
+      "practice": {
+        "question": "If your sheet is twelve inches across and you cut out squares two inches wide, how wide is the bottom of your box?",
+        "answer": "8 inches wide. Twelve inches minus a 2 inch square on each side is 12 minus 2 minus 2."
+      },
+      "video": "videos/calculus-lab-2026-11-28.mp4",
+      "audio": "audio/audio-2026-11-28.mp3"
+    },
+    {
+      "episode": 22,
+      "date": "2026-11-29",
+      "title": "Related rates: the sliding ladder",
+      "body": "Hi, I'm Colin! Picture a ladder leaning on a tall wall. The bottom sits on the floor, the top touches the wall, and the ladder never changes length. Now slide the bottom away from the wall, one foot every second. Here is the wild part. The top does not slide down steady. It creeps down slowly at first, then drops faster and faster. Why? Because the ladder, the wall, and the floor always make a triangle, and that triangle has to stay the same shape while it stretches. When the ladder is steep, a little slide barely moves the top. When the ladder is almost flat, that same little slide drops the top a lot. The two speeds are linked, and the link keeps changing. That is called related rates, one rate hiding inside another.",
+      "practice": {
+        "question": "If the bottom slides out one foot every second, and the ladder is ten feet long, how fast is the top falling when the bottom is six feet out?",
+        "answer": "Three quarters of a foot per second, falling. When the bottom is 6 feet out the top is 8 feet up, so the top falls at 6/8 of the bottom's speed."
+      },
+      "video": "videos/calculus-lab-2026-11-29.mp4",
+      "audio": "audio/audio-2026-11-29.mp3"
+    }
+  ]
+}

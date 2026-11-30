@@ -1,0 +1,42 @@
+name: ColinsCalculus
+options:
+  deploymentTarget:
+    iOS: '18.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
+targets:
+  ColinsCalculus:
+    type: application
+    platform: iOS
+    sources:
+      - path: ColinsCalculus
+        excludes: [Info.plist]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.mikegyver.colinscalculus
+        INFOPLIST_FILE: ColinsCalculus/Info.plist
+        TARGETED_DEVICE_FAMILY: '1,2'
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug: {MARKETING_VERSION: '1.0.0', CURRENT_PROJECT_VERSION: '1'}
+        Release: {MARKETING_VERSION: '1.0.0', CURRENT_PROJECT_VERSION: '1'}
+  ColinsCalculusTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ColinsCalculusTests]
+    dependencies:
+      - target: ColinsCalculus
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: studio.mikegyver.colinscalculus.tests
+schemes:
+  ColinsCalculus:
+    build:
+      targets:
+        ColinsCalculus: all
+    test:
+      targets: [ColinsCalculusTests]
