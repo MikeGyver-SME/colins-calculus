@@ -1,0 +1,4 @@
+*.swift linguist-detectable=true
+feed/** linguist-vendored=true
+cloudflare/** linguist-vendored=true
+*.ps1 linguist-detectable=false
