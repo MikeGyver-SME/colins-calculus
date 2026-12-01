@@ -2,7 +2,7 @@
   "version": 1,
   "feed": "colins-calculus",
   "updated": "2026-11-30",
-  "base": "https://colins-calculus.mikegyver.workers.dev",
+  "base": "https://mikegyver-studio.si/colins-calculus",
   "lessons": [
     {
       "episode": 1,
@@ -13,8 +13,8 @@
         "question": "if your bike rolls ten meters in two seconds, how fast are you going? And here is a harder one: if it rolls twenty meters in four seconds, is it faster, slower, or the same?",
         "answer": "5 meters per second. And the same speed for the harder one: 20 meters in 4 seconds is also 5 meters per second."
       },
-      "video": "videos/calculus-lab-2026-11-09.mp4",
-      "audio": "audio/audio-2026-11-09.mp3"
+      "video": "calculus-lab-2026-11-09.mp4",
+      "audio": "audio-2026-11-09.mp3"
     },
     {
       "episode": 2,
@@ -25,8 +25,8 @@
         "question": "draw two hills and count the up steps and forward steps. Here is a harder one: can you draw a hill with a slope of exactly one third?",
         "answer": "Yes. A slope of one third is 1 step up for every 3 steps forward. For example, 2 steps up over 6 steps forward."
       },
-      "video": "videos/calculus-lab-2026-11-09-ep2.mp4",
-      "audio": "audio/audio-2026-11-09-ep2.mp3"
+      "video": "calculus-lab-2026-11-09-ep2.mp4",
+      "audio": "audio-2026-11-09-ep2.mp3"
     },
     {
       "episode": 3,
@@ -37,8 +37,8 @@
         "question": "Start with one whole pizza. Eat half, then half of what is left, then half again. After five bites, how much pizza is left? Try it and find out how close you get to zero.",
         "answer": "1/32 of the pizza is left. Each bite halves what is left: 1/2, 1/4, 1/8, 1/16, then 1/32."
       },
-      "video": "videos/calculus-lab-2026-11-10.mp4",
-      "audio": "audio/audio-2026-11-10.mp3"
+      "video": "calculus-lab-2026-11-10.mp4",
+      "audio": "audio-2026-11-10.mp3"
     },
     {
       "episode": 4,
@@ -49,8 +49,8 @@
         "question": "Draw a triangle on graph paper and count the squares inside it. Then use the rule for a triangle, base times height divided by two. Do your two answers match? Try it and see!",
         "answer": "Yes, they match. Counting the squares, including the part-squares, gives the same area as base times height divided by two."
       },
-      "video": "videos/calculus-lab-2026-11-11.mp4",
-      "audio": "audio/audio-2026-11-11.mp3"
+      "video": "calculus-lab-2026-11-11.mp4",
+      "audio": "audio-2026-11-11.mp3"
     },
     {
       "episode": 5,
@@ -61,8 +61,8 @@
         "question": "Walk for ten seconds, count your steps, and guess the distance from your speed. Then measure it. Did your guess match?",
         "answer": "Your speed times 10 seconds should match the distance you measured. The area under your speed graph is the distance you traveled."
       },
-      "video": "videos/calculus-lab-2026-11-12.mp4",
-      "audio": "audio/audio-2026-11-12.mp3"
+      "video": "calculus-lab-2026-11-12.mp4",
+      "audio": "audio-2026-11-12.mp3"
     },
     {
       "episode": 6,
@@ -73,8 +73,8 @@
         "question": "Hum one note, then slide it down, then quickly down. Which slide felt steeper? That steeper slide is a bigger rate of change!",
         "answer": "The quick slide down. It changes pitch faster, so it has the bigger rate of change."
       },
-      "video": "videos/calculus-lab-2026-11-13.mp4",
-      "audio": "audio/audio-2026-11-13.mp3"
+      "video": "calculus-lab-2026-11-13.mp4",
+      "audio": "audio-2026-11-13.mp3"
     },
     {
       "episode": 7,
@@ -85,8 +85,8 @@
         "question": "Draw a square with sides four steps long. Count its tiles, then grow it to five steps. How many new tiles did you add?",
         "answer": "9 new tiles. The 4 by 4 square has 16 tiles, the 5 by 5 has 25, and 25 minus 16 is 9, the next odd number."
       },
-      "video": "videos/calculus-lab-2026-11-14.mp4",
-      "audio": "audio/audio-2026-11-14.mp3"
+      "video": "calculus-lab-2026-11-14.mp4",
+      "audio": "audio-2026-11-14.mp3"
     },
     {
       "episode": 8,
@@ -97,8 +97,8 @@
         "question": "A hose pours two cups of water into a tub every minute. How many cups fill the tub after five minutes?",
         "answer": "10 cups. Two cups a minute for five minutes is 2 times 5."
       },
-      "video": "videos/calculus-lab-2026-11-15.mp4",
-      "audio": "audio/audio-2026-11-15.mp3"
+      "video": "calculus-lab-2026-11-15.mp4",
+      "audio": "audio-2026-11-15.mp3"
     },
     {
       "episode": 9,
@@ -109,8 +109,8 @@
         "question": "A toy car speeds up by two miles per hour every second. It starts at zero miles per hour. How fast is it going after five seconds? Work it out and tell me what you get.",
         "answer": "10 miles per hour. Two miles per hour faster every second for five seconds is 2 times 5."
       },
-      "video": "videos/calculus-lab-2026-11-16.mp4",
-      "audio": "audio/audio-2026-11-16.mp3"
+      "video": "calculus-lab-2026-11-16.mp4",
+      "audio": "audio-2026-11-16.mp3"
     },
     {
       "episode": 10,
@@ -121,8 +121,8 @@
         "question": "A square four tiles wide grows by half a step. How many new tiles does it need? Tell me what you get.",
         "answer": "4 and a quarter tiles. Two strips of 4 times a half, that is 4, plus the little corner, a half times a half, that is a quarter."
       },
-      "video": "videos/calculus-lab-2026-11-17.mp4",
-      "audio": "audio/audio-2026-11-17.mp3"
+      "video": "calculus-lab-2026-11-17.mp4",
+      "audio": "audio-2026-11-17.mp3"
     },
     {
       "episode": 11,
@@ -133,8 +133,8 @@
         "question": "A toy car rolls up a ramp and stops at the very top. What is the slope right there, and is the car at its highest point or its lowest?",
         "answer": "The slope is zero, and the car is at its highest point."
       },
-      "video": "videos/calculus-lab-2026-11-18.mp4",
-      "audio": "audio/audio-2026-11-18.mp3"
+      "video": "calculus-lab-2026-11-18.mp4",
+      "audio": "audio-2026-11-18.mp3"
     },
     {
       "episode": 12,
@@ -145,8 +145,8 @@
         "question": "A circle has a rim of about thirty one steps. How fast is its area growing when the radius grows one step? Tell me what you get.",
         "answer": "About 31 little squares per step. The area grows as fast as the rim is long."
       },
-      "video": "videos/calculus-lab-2026-11-19.mp4",
-      "audio": "audio/audio-2026-11-19.mp3"
+      "video": "calculus-lab-2026-11-19.mp4",
+      "audio": "audio-2026-11-19.mp3"
     },
     {
       "episode": 13,
@@ -157,8 +157,8 @@
         "question": "Draw a smooth S shaped curve on paper, like a hill that flattens, then dips. Mark the spot where it looks steepest. Then check, does the curve bend one way before that spot and the other way after it? That bend flip is your inflection point, and you found it with just your eyes.",
         "answer": "Yes. The steepest spot is exactly where the bend flips, the inflection point."
       },
-      "video": "videos/calculus-lab-2026-11-20.mp4",
-      "audio": "audio/audio-2026-11-20.mp3"
+      "video": "calculus-lab-2026-11-20.mp4",
+      "audio": "audio-2026-11-20.mp3"
     },
     {
       "episode": 14,
@@ -169,8 +169,8 @@
         "question": "A cube has a side of four blocks. First, what is its surface area? Next, what is its volume? And which of those two numbers tells you how fast the volume grows? Give it a try, and I'll see you tomorrow!",
         "answer": "Surface area 96, volume 64. The surface area, 96, is the number that tells you how fast the volume grows."
       },
-      "video": "videos/calculus-lab-2026-11-21.mp4",
-      "audio": "audio/audio-2026-11-21.mp3"
+      "video": "calculus-lab-2026-11-21.mp4",
+      "audio": "audio-2026-11-21.mp3"
     },
     {
       "episode": 15,
@@ -181,8 +181,8 @@
         "question": "Start with one penny that doubles every day. How many pennies after ten days? Grab a calculator and watch it explode!",
         "answer": "1,024 pennies. One penny doubling every day for ten days is 2 to the power of 10."
       },
-      "video": "videos/calculus-lab-2026-11-22.mp4",
-      "audio": "audio/audio-2026-11-22.mp3"
+      "video": "calculus-lab-2026-11-22.mp4",
+      "audio": "audio-2026-11-22.mp3"
     },
     {
       "episode": 16,
@@ -193,8 +193,8 @@
         "question": "If the slope of x to the fourth is four times x cubed, what is the slope when x equals two? Four times eight is thirty-two. Now predict the slope of x to the sixth when x equals one!",
         "answer": "6. The slope of x to the sixth is 6 times x to the fifth, and at x equals 1 that is 6 times 1, which is 6."
       },
-      "video": "videos/calculus-lab-2026-11-23.mp4",
-      "audio": "audio/audio-2026-11-23.mp3"
+      "video": "calculus-lab-2026-11-23.mp4",
+      "audio": "audio-2026-11-23.mp3"
     },
     {
       "episode": 17,
@@ -205,8 +205,8 @@
         "question": "Sketch a big curvy hill. Pick a spot, zoom in with your finger, and draw the tiny straight line you see. What is its slope? Steeper than you thought, or gentler than you guessed?",
         "answer": "Whatever your little straight line measures, that slope is the derivative right there. Every curve is straight up close."
       },
-      "video": "videos/calculus-lab-2026-11-24.mp4",
-      "audio": "audio/audio-2026-11-24.mp3"
+      "video": "calculus-lab-2026-11-24.mp4",
+      "audio": "audio-2026-11-24.mp3"
     },
     {
       "episode": 18,
@@ -217,8 +217,8 @@
         "question": "Draw a wavy line. At the very top, the slope is flat, zero. Halfway down, the slope is steepest. Can you sketch the slope wave underneath it?",
         "answer": "Your slope wave is a cosine wave. It is zero at the top of the wave and steepest halfway down."
       },
-      "video": "videos/calculus-lab-2026-11-25.mp4",
-      "audio": "audio/audio-2026-11-25.mp3"
+      "video": "calculus-lab-2026-11-25.mp4",
+      "audio": "audio-2026-11-25.mp3"
     },
     {
       "episode": 19,
@@ -229,8 +229,8 @@
         "question": "A puddle has a radius of five centimeters, and its edge moves outward two centimeters every second. How fast is its area growing?",
         "answer": "About 63 square centimeters every second. The rim is about 31 centimeters long, times 2 centimeters per second."
       },
-      "video": "videos/calculus-lab-2026-11-26.mp4",
-      "audio": "audio/audio-2026-11-26.mp3"
+      "video": "calculus-lab-2026-11-26.mp4",
+      "audio": "audio-2026-11-26.mp3"
     },
     {
       "episode": 20,
@@ -241,8 +241,8 @@
         "question": "A car drives ninety miles in one and a half hours. What speed did the dashboard show at least once during the trip?",
         "answer": "60 miles per hour. Ninety miles in an hour and a half averages 60, so the dashboard showed 60 at least once."
       },
-      "video": "videos/calculus-lab-2026-11-27.mp4",
-      "audio": "audio/audio-2026-11-27.mp3"
+      "video": "calculus-lab-2026-11-27.mp4",
+      "audio": "audio-2026-11-27.mp3"
     },
     {
       "episode": 21,
@@ -253,8 +253,8 @@
         "question": "If your sheet is twelve inches across and you cut out squares two inches wide, how wide is the bottom of your box?",
         "answer": "8 inches wide. Twelve inches minus a 2 inch square on each side is 12 minus 2 minus 2."
       },
-      "video": "videos/calculus-lab-2026-11-28.mp4",
-      "audio": "audio/audio-2026-11-28.mp3"
+      "video": "calculus-lab-2026-11-28.mp4",
+      "audio": "audio-2026-11-28.mp3"
     },
     {
       "episode": 22,
@@ -265,8 +265,20 @@
         "question": "If the bottom slides out one foot every second, and the ladder is ten feet long, how fast is the top falling when the bottom is six feet out?",
         "answer": "Three quarters of a foot per second, falling. When the bottom is 6 feet out the top is 8 feet up, so the top falls at 6/8 of the bottom's speed."
       },
-      "video": "videos/calculus-lab-2026-11-29.mp4",
-      "audio": "audio/audio-2026-11-29.mp3"
+      "video": "calculus-lab-2026-11-29.mp4",
+      "audio": "audio-2026-11-29.mp3"
+    },
+    {
+      "episode": 23,
+      "date": "2026-11-30",
+      "title": "Antiderivatives and the mystery of plus C",
+      "body": "Hi, I'm Colin! Here's a mystery. You already know the slope of a curve tells you how fast it climbs. But what if I only tell you the slope, and I ask you to draw the curve back? Say the slope is always two, so the curve climbs two steps for every step it runs. But which line? It could pass through zero, or ten, or a hundred. Every one of those lines has the same slope, two. They are all just the same line slid up or down. So the slope alone can never tell you where the curve sits. You have to know one point to pin it down. Mathematicians call the rebuilt curve an antiderivative, and they write plus C for the missing piece. One slope, a whole family of curves, one mystery number.",
+      "practice": {
+        "question": "A curve has slope three everywhere. Draw three different curves with that slope. What one point would pin down exactly which one is yours?",
+        "answer": "Any one point on the curve. A slope of three everywhere means the curve is a straight line, three times x plus C, and one point fixes C. For example, if the curve passes through zero, two, then C is two and the curve is three times x plus two."
+      },
+      "video": "calculus-lab-2026-11-30.mp4",
+      "audio": "audio-2026-11-30.mp3"
     }
   ]
 }

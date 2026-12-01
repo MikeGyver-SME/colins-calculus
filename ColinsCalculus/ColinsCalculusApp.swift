@@ -1,5 +1,6 @@
 import SwiftUI
 import AVKit
+import UIKit
 @main struct ColinsCalculusApp: App {
     var body: some Scene { WindowGroup { Home() } }
 }
@@ -10,12 +11,11 @@ import AVKit
     private let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("calculus-feed.json")
     init() { if let data = try? Data(contentsOf: cache), let saved = try? JSONDecoder().decode(Feed.self, from: data), saved.valid, saved.lessons.count >= (feed?.lessons.count ?? 0) { feed = saved } }
     func refresh() async {
-        guard let base = try? Feed.bundled().base else { return }
         do {
-            let (data, response) = try await URLSession.shared.data(from: base.appendingPathComponent("api/lessons"))
+            let (data, response) = try await URLSession.shared.data(from: Feed.staticFeed)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             let fresh = try JSONDecoder().decode(Feed.self, from: data)
-            guard fresh.valid, fresh.lessons.count >= (feed?.lessons.count ?? 0) else { return }
+            guard fresh.valid, fresh.lessons.count >= (feed?.lessons.count ?? 0), let original = try? Feed.bundled(), Array(fresh.lessons.prefix(original.lessons.count)) == original.lessons else { return }
             try data.write(to: cache, options: .atomic); feed = fresh; status = "Lesson bank up to date"
         } catch { status = "Saved lessons • media needs internet" }
     }
@@ -45,16 +45,19 @@ struct Home: View {
                     }
                 }.navigationTitle("All Lessons").refreshable { await store.refresh() }
             }.tabItem { Label("All Lessons", systemImage: "books.vertical") }
-            NavigationStack { ScrollView { VStack(spacing: 20) { Image("TitleArt").resizable().scaledToFit(); Text("Colin's Calculus").font(.largeTitle.bold()); Text("One idea. One minute. Every day."); Text("Michael Givens • MikeGyver Studio"); Text("Version 1.0.0 (1) • No AI, ads or accounts.").font(.footnote) }.padding().frame(maxWidth: 700) }.navigationTitle("About") }.tabItem { Label("About", systemImage: "info.circle") }
-        }.tint(Color(red: 0.12, green: 0.43, blue: 0.34)).task { await store.refresh() }.onChange(of: phase) { _, p in if p == .active { Task { await store.refresh() } } }
+            NavigationStack { ScrollView { VStack(spacing: 20) { Image("TitleArt").resizable().scaledToFit(); Text("Colin's Calculus").font(.largeTitle.bold()); Text("One idea. One minute. Every day."); Text("Michael Givens • MikeGyver Studio"); Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")) • No AI, ads or accounts.").font(.footnote) }.padding().frame(maxWidth: 700) }.navigationTitle("About") }.tabItem { Label("About", systemImage: "info.circle") }
+        }.tint(Color(uiColor: UIColor { traits in traits.userInterfaceStyle == .dark ? UIColor(red: 0.35, green: 0.85, blue: 0.70, alpha: 1) : UIColor(red: 0.12, green: 0.43, blue: 0.34, alpha: 1) })).task { await store.refresh() }.onChange(of: phase) { _, p in if p == .active { Task { await store.refresh() } } }
     }
 }
 struct LessonView: View {
     let lesson: Lesson; let feed: Feed; @ObservedObject var store: Store; let today: Bool
     @State private var revealed = false
     @State private var player: AVPlayer?
-    @State private var listening = false
-    @State private var audio: AVPlayer?
+    @StateObject private var narration = Narrator()
+    @State private var videoError: String?
+    @State private var loading = false
+    @State private var videoTask: Task<Void, Never>?
+    @State private var videoObservation: NSKeyValueObservation?
     var poster: String { lesson.episode <= 22 ? "Episode\(lesson.episode)" : "TitleArt" }
     var body: some View {
         ScrollView {
@@ -62,12 +65,74 @@ struct LessonView: View {
                 if today { Image("TitleArt").resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 20)); HStack { Label("\(store.streak)-day streak", systemImage: "flame.fill").foregroundStyle(.orange); Spacer(); Text(store.status).font(.caption).foregroundStyle(.secondary) } }
                 Text("EPISODE \(lesson.episode) • \(lesson.date)").font(.subheadline.bold()).foregroundStyle(.secondary)
                 Text(lesson.title).font(.largeTitle.bold())
-                if let activePlayer = player { VideoPlayer(player: activePlayer).aspectRatio(16/9, contentMode: .fit); Button("Close video") { activePlayer.pause(); player = nil } }
-                else { Button { audio?.pause(); listening = false; let newPlayer = AVPlayer(url: feed.media(lesson.video)); player = newPlayer; newPlayer.play() } label: { ZStack { Image(poster).resizable().scaledToFit(); Image(systemName: "play.circle.fill").font(.system(size: 64)).foregroundStyle(.white).shadow(radius: 6) }.clipShape(RoundedRectangle(cornerRadius: 16)) }.buttonStyle(.plain).accessibilityLabel("Play episode video") }
-                Button { if listening { audio?.pause(); listening = false } else { player?.pause(); let newAudio = AVPlayer(url: feed.media(lesson.audio)); audio = newAudio; newAudio.play(); listening = true } } label: { Label(listening ? "Stop narration" : "Listen", systemImage: listening ? "stop.circle" : "headphones") }.buttonStyle(.bordered)
+                if let activePlayer = player {
+                    VideoPlayer(player: activePlayer).aspectRatio(16/9, contentMode: .fit)
+                    Button("Close video") { closeVideo() }
+                } else {
+                    Button { openVideo() } label: {
+                        ZStack { Image(poster).resizable().scaledToFit(); if loading { ProgressView().tint(.white).padding(20).background(.black.opacity(0.7), in: Circle()) } else { Image(systemName: "play.circle.fill").font(.system(size: 64)).foregroundStyle(.white).shadow(radius: 6) } }.clipShape(RoundedRectangle(cornerRadius: 16))
+                    }.buttonStyle(.plain).disabled(loading).accessibilityLabel("Play episode video")
+                }
+                if let videoError { Text(videoError).font(.callout).foregroundStyle(.secondary) }
+                Button {
+                    if narration.listening { narration.stop() } else { closeVideo(); narration.start(lesson.body) }
+                } label: { Label(narration.listening ? "Stop narration" : "Listen", systemImage: narration.listening ? "stop.circle" : "headphones") }.buttonStyle(.bordered)
+                if let error = narration.error { Text(error).font(.callout).foregroundStyle(.secondary) }
                 Text(lesson.body).font(.title3).lineSpacing(6)
                 VStack(alignment: .leading, spacing: 16) { Label("Your turn!", systemImage: "lightbulb.fill").font(.title2.bold()); Text(lesson.practice.question).font(.title3); Button(revealed ? "Hide the answer" : "Show the answer") { withAnimation { revealed.toggle() } }.buttonStyle(.borderedProminent).accessibilityHint("Reveals the explanation"); if revealed { Text(lesson.practice.answer).font(.title3).accessibilityLabel("Explanation: \(lesson.practice.answer)") }; if today { Button { store.finish() } label: { Label(store.completed.contains(Feed.day()) ? "Done for today!" : "Got it!", systemImage: "checkmark.circle.fill") }.buttonStyle(.borderedProminent).disabled(store.completed.contains(Feed.day())) } }.padding(22).frame(maxWidth: .infinity, alignment: .leading).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
             }.padding(24).frame(maxWidth: 850).frame(maxWidth: .infinity)
-        }.onDisappear { player?.pause(); audio?.pause(); listening = false }
+        }.onDisappear { closeVideo(); narration.stop() }
     }
+    private func closeVideo() {
+        videoTask?.cancel(); videoTask = nil; videoObservation = nil
+        player?.pause(); player = nil; loading = false
+    }
+    private func openVideo() {
+        narration.stop(); closeVideo(); videoError = nil; loading = true
+        videoTask = Task { @MainActor in
+            do {
+                let asset = AVURLAsset(url: feed.media(lesson.video))
+                let playable = try await asset.load(.isPlayable)
+                guard !Task.isCancelled else { return }
+                guard playable else { throw URLError(.cannotDecodeContentData) }
+                try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+                try AVAudioSession.sharedInstance().setActive(true)
+                let item = AVPlayerItem(asset: asset)
+                let next = AVPlayer(playerItem: item)
+                videoObservation = item.observe(\.status, options: [.initial, .new]) { item, _ in
+                    if item.status == .failed { Task { @MainActor in
+                        guard player?.currentItem === item else { return }
+                        closeVideo(); videoError = "Video unavailable. Please try again later."
+                    } }
+                }
+                player = next; loading = false; next.play()
+            } catch {
+                guard !Task.isCancelled else { return }
+                loading = false; videoError = "Video unavailable or not published yet. Check your connection and try again."
+            }
+        }
+
+    }
+}
+
+@MainActor final class Narrator: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
+    @Published var listening = false
+    @Published var error: String?
+    private let synth = AVSpeechSynthesizer()
+    private var current: AVSpeechUtterance?
+    override init() { super.init(); synth.delegate = self }
+    func start(_ text: String) {
+        stop(); error = nil
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+            try AVAudioSession.sharedInstance().setActive(true)
+            let utterance = AVSpeechUtterance(string: text)
+            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+            utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
+            current = utterance; listening = true; synth.speak(utterance)
+        } catch { self.error = "Narration could not start. Please try again." }
+    }
+    func stop() { current = nil; synth.stopSpeaking(at: .immediate); listening = false }
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) { Task { @MainActor in if current === utterance { current = nil; listening = false } } }
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) { Task { @MainActor in if current === utterance { current = nil; listening = false } } }
 }

@@ -1,8 +1,8 @@
-param([string]$Repo = 'https://github.com/MikeGyver-SME/colins-calculus.git', [string]$Tag = 'v1.0.0-build1')
+param([string]$Repo = 'https://github.com/MikeGyver-SME/colins-calculus.git', [string]$Tag = 'v1.0.1')
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 function GitRun { & git @args; if ($LASTEXITCODE) { throw 'Git command failed' } }
-if (!(Test-Path .git)) { GitRun init -b main; GitRun remote add origin $Repo }
+if (!(Test-Path .git)) { throw 'Copy this update into your existing Git checkout first (preserve .git).' }
 GitRun add .
 GitRun commit -m "Release $Tag"
 GitRun push -u origin HEAD:main
