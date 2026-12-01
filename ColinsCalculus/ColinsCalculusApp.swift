@@ -45,7 +45,7 @@ struct Home: View {
                     }
                 }.navigationTitle("All Lessons").refreshable { await store.refresh() }
             }.tabItem { Label("All Lessons", systemImage: "books.vertical") }
-            NavigationStack { ScrollView { VStack(spacing: 20) { Image("TitleArt").resizable().scaledToFit(); Text("Colin's Calculus").font(.largeTitle.bold()); Text("One idea. One minute. Every day."); Text("Michael Givens • MikeGyver Studio"); Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")) • No AI, ads or accounts.").font(.footnote) }.padding().frame(maxWidth: 700) }.navigationTitle("About") }.tabItem { Label("About", systemImage: "info.circle") }
+            NavigationStack { ScrollView { VStack(spacing: 20) { Image("TitleArt").resizable().scaledToFit(); Text("Colin's Calculus").font(.largeTitle.bold()); Text("One idea. One minute. Every day."); Text("Michael Givens • MikeGyver Studio"); NavigationLink { VoiceLab() } label: { Label("Colin’s Voice Lab", systemImage: "waveform") }.buttonStyle(.borderedProminent); Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")) • No AI, ads or accounts.").font(.footnote) }.padding().frame(maxWidth: 700) }.navigationTitle("About") }.tabItem { Label("About", systemImage: "info.circle") }
         }.tint(Color(uiColor: UIColor { traits in traits.userInterfaceStyle == .dark ? UIColor(red: 0.35, green: 0.85, blue: 0.70, alpha: 1) : UIColor(red: 0.12, green: 0.43, blue: 0.34, alpha: 1) })).task { await store.refresh() }.onChange(of: phase) { _, p in if p == .active { Task { await store.refresh() } } }
     }
 }
@@ -76,7 +76,7 @@ struct LessonView: View {
                 if let videoError { Text(videoError).font(.callout).foregroundStyle(.secondary) }
                 Button {
                     if narration.listening { narration.stop() } else { closeVideo(); narration.start(lesson.body) }
-                } label: { Label(narration.listening ? "Stop narration" : "Listen", systemImage: narration.listening ? "stop.circle" : "headphones") }.buttonStyle(.bordered)
+                } label: { Label(narration.listening ? "Stop narration" : "Listen", systemImage: narration.listening ? "stop.circle" : "headphones") }.buttonStyle(.borderedProminent)
                 if let error = narration.error { Text(error).font(.callout).foregroundStyle(.secondary) }
                 Text(lesson.body).font(.title3).lineSpacing(6)
                 VStack(alignment: .leading, spacing: 16) { Label("Your turn!", systemImage: "lightbulb.fill").font(.title2.bold()); Text(lesson.practice.question).font(.title3); Button(revealed ? "Hide the answer" : "Show the answer") { withAnimation { revealed.toggle() } }.buttonStyle(.borderedProminent).accessibilityHint("Reveals the explanation"); if revealed { Text(lesson.practice.answer).font(.title3).accessibilityLabel("Explanation: \(lesson.practice.answer)") }; if today { Button { store.finish() } label: { Label(store.completed.contains(Feed.day()) ? "Done for today!" : "Got it!", systemImage: "checkmark.circle.fill") }.buttonStyle(.borderedProminent).disabled(store.completed.contains(Feed.day())) } }.padding(22).frame(maxWidth: .infinity, alignment: .leading).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20))
@@ -127,8 +127,10 @@ struct LessonView: View {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
             try AVAudioSession.sharedInstance().setActive(true)
             let utterance = AVSpeechUtterance(string: text)
-            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
-            utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
+            let settings = UserDefaults.standard
+            utterance.voice = VoiceLab.preferredVoice(settings.string(forKey: "narrationVoice") ?? "")
+            utterance.rate = settings.object(forKey: "narrationRate") == nil ? AVSpeechUtteranceDefaultSpeechRate : Float(settings.double(forKey: "narrationRate"))
+            utterance.pitchMultiplier = settings.object(forKey: "narrationPitch") == nil ? 1.6 : Float(settings.double(forKey: "narrationPitch"))
             current = utterance; listening = true; synth.speak(utterance)
         } catch { self.error = "Narration could not start. Please try again." }
     }
