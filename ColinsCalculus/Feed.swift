@@ -15,5 +15,21 @@ struct Feed: Codable {
     static let staticFeed = website.appendingPathComponent("lessons.json")
     func media(_ path: String) -> URL { Self.website.appendingPathComponent((path as NSString).lastPathComponent) }
     var valid: Bool { version == 1 && feed == "colins-calculus" && base.scheme == "https" && !lessons.isEmpty && lessons.map(\.episode) == Array(1...lessons.count) && lessons.allSatisfy { !$0.body.isEmpty && !$0.practice.answer.isEmpty } }
+    func rejectionReason(previous: Feed?) -> String? {
+        guard valid else { return "Invalid schema, episode sequence or required lesson content." }
+        guard lessons.allSatisfy({ lesson in
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.timeZone = TimeZone(secondsFromGMT: 0)
+            formatter.dateFormat = "yyyy-MM-dd"
+            formatter.isLenient = false
+            guard let date = formatter.date(from: lesson.date) else { return false }
+            return formatter.string(from: date) == lesson.date && !lesson.title.isEmpty && !lesson.video.isEmpty
+        }) else { return "Invalid lesson date, title or video filename." }
+        if let previous, lessons.count < previous.lessons.count {
+            return "Feed would remove existing episodes (\(previous.lessons.count) → \(lessons.count))."
+        }
+        return nil
+    }
     static func bundled() throws -> Feed { try JSONDecoder().decode(Feed.self, from: Data(contentsOf: Bundle.main.url(forResource: "lessons", withExtension: "json")!)) }
 }

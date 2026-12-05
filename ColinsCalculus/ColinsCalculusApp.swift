@@ -10,14 +10,48 @@ import UIKit
     @Published var status = "Saved lessons"
     private let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("calculus-feed.json")
     init() { if let data = try? Data(contentsOf: cache), let saved = try? JSONDecoder().decode(Feed.self, from: data), saved.valid, saved.lessons.count >= (feed?.lessons.count ?? 0) { feed = saved } }
+    @Published private(set) var syncing = false
+    @Published private(set) var lastAttempt: Date?
+    @Published private(set) var lastSuccess: Date? = UserDefaults.standard.object(forKey: "feedLastSuccess") as? Date
+    @Published private(set) var diagnostic = "No synchronization attempted this session."
+    @Published private(set) var httpStatus: Int?
     func refresh() async {
+        guard !syncing else { return }
+        syncing = true
+        lastAttempt = Date()
+        httpStatus = nil
+        status = "Checking for lessons…"
+        defer { syncing = false }
         do {
-            let (data, response) = try await URLSession.shared.data(from: Feed.staticFeed)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { return }
+            var components = URLComponents(url: Feed.staticFeed, resolvingAgainstBaseURL: false)!
+            components.queryItems = [URLQueryItem(name: "refresh", value: UUID().uuidString)]
+            var request = URLRequest(url: components.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+            request.setValue("no-cache, no-store, max-age=0", forHTTPHeaderField: "Cache-Control")
+            request.setValue("no-cache", forHTTPHeaderField: "Pragma")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            httpStatus = (response as? HTTPURLResponse)?.statusCode
+            guard httpStatus == 200 else {
+                status = "Saved lessons • server error"
+                diagnostic = "Unexpected HTTP status: \(httpStatus.map(String.init) ?? "unknown")."
+                return
+            }
             let fresh = try JSONDecoder().decode(Feed.self, from: data)
-            guard fresh.valid, fresh.lessons.count >= (feed?.lessons.count ?? 0), let original = try? Feed.bundled(), Array(fresh.lessons.prefix(original.lessons.count)) == original.lessons else { return }
-            try data.write(to: cache, options: .atomic); feed = fresh; status = "Lesson bank up to date"
-        } catch { status = "Saved lessons • media needs internet" }
+            if let reason = fresh.rejectionReason(previous: feed) {
+                status = "Saved lessons • feed rejected"
+                diagnostic = reason
+                return
+            }
+            feed = fresh
+            lastSuccess = Date()
+            UserDefaults.standard.set(lastSuccess!, forKey: "feedLastSuccess")
+            status = "Lesson bank up to date"
+            diagnostic = "Accepted \(fresh.lessons.count) episodes; manifest updated \(fresh.updated)."
+            do { try data.write(to: cache, options: .atomic) }
+            catch { status = "Lessons updated • cache write failed"; diagnostic += " Offline cache: \(error.localizedDescription)" }
+        } catch {
+            status = "Saved lessons • sync failed"
+            diagnostic = String(describing: error)
+        }
     }
     func finish() { completed.insert(Feed.day()); UserDefaults.standard.set(Array(completed), forKey: "completedDays") }
     var streak: Int {
@@ -45,8 +79,33 @@ struct Home: View {
                     }
                 }.navigationTitle("All Lessons").refreshable { await store.refresh() }
             }.tabItem { Label("All Lessons", systemImage: "books.vertical") }
-            NavigationStack { ScrollView { VStack(spacing: 20) { Image("TitleArt").resizable().scaledToFit(); Text("Colin's Calculus").font(.largeTitle.bold()); Text("One idea. One minute. Every day."); Text("Michael Givens • MikeGyver Studio"); NavigationLink { VoiceLab() } label: { Label("Colin’s Voice Lab", systemImage: "waveform") }.buttonStyle(.borderedProminent); Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")) • No AI, ads or accounts.").font(.footnote) }.padding().frame(maxWidth: 700) }.navigationTitle("About") }.tabItem { Label("About", systemImage: "info.circle") }
+            NavigationStack { ScrollView { VStack(spacing: 20) { Image("TitleArt").resizable().scaledToFit(); Text("Colin's Calculus").font(.largeTitle.bold()); Text("One idea. One minute. Every day."); Text("Michael Givens • MikeGyver Studio"); NavigationLink { VoiceLab() } label: { Label("Colin’s Voice Lab", systemImage: "waveform") }.buttonStyle(.borderedProminent); NavigationLink { FeedDiagnostics(store: store) } label: { Label("Feed Diagnostics", systemImage: "antenna.radiowaves.left.and.right") }.buttonStyle(.bordered); Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")) • No AI, ads or accounts.").font(.footnote) }.padding().frame(maxWidth: 700) }.navigationTitle("About") }.tabItem { Label("About", systemImage: "info.circle") }
         }.tint(Color(uiColor: UIColor { traits in traits.userInterfaceStyle == .dark ? UIColor(red: 0.35, green: 0.85, blue: 0.70, alpha: 1) : UIColor(red: 0.12, green: 0.43, blue: 0.34, alpha: 1) })).task { await store.refresh() }.onChange(of: phase) { _, p in if p == .active { Task { await store.refresh() } } }
+    }
+}
+struct FeedDiagnostics: View {
+    @ObservedObject var store: Store
+    var body: some View {
+        Form {
+            Section("Synchronization") {
+                Text(store.status)
+                Button { Task { await store.refresh() } } label: {
+                    Label("Force Sync Now", systemImage: "arrow.clockwise")
+                }.disabled(store.syncing)
+                if store.syncing { ProgressView() }
+                LabeledContent("Last attempt", value: store.lastAttempt?.formatted() ?? "Not yet")
+                LabeledContent("Last success", value: store.lastSuccess?.formatted() ?? "Not recorded")
+                LabeledContent("HTTP status", value: store.httpStatus.map(String.init) ?? "—")
+                Text(store.diagnostic).font(.footnote).textSelection(.enabled)
+            }
+            Section("Lesson bank") {
+                LabeledContent("Episodes", value: String(store.feed?.lessons.count ?? 0))
+                LabeledContent("Manifest updated", value: store.feed?.updated ?? "—")
+                LabeledContent("Latest episode", value: store.feed?.lessons.last.map { "\($0.episode) • \($0.date)" } ?? "—")
+                LabeledContent("Central date", value: Feed.day())
+                Text(Feed.staticFeed.absoluteString).font(.footnote).textSelection(.enabled)
+            }
+        }.navigationTitle("Feed Diagnostics")
     }
 }
 struct LessonView: View {

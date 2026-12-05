@@ -23,7 +23,6 @@ jobs:
           xcodebuild -version
           brew install xcodegen
           xcodegen generate
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" ColinsCalculus/Info.plist
       - name: Unsigned simulator build
         run: xcodebuild -project ColinsCalculus.xcodeproj -scheme ColinsCalculus -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$BUILD_NUMBER" build
       - name: Lesson bank tests
@@ -47,6 +46,7 @@ jobs:
           openssl pkey -in "$KEY" -noout
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           xcodebuild -project ColinsCalculus.xcodeproj -scheme ColinsCalculus -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/ColinsCalculus.xcarchive" "${AUTH[@]}" DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD_NUMBER" archive
+          /usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$RUNNER_TEMP/ColinsCalculus.xcarchive/Products/Applications/ColinsCalculus.app/Info.plist" | grep -qx false
           python3 - <<'PYCODE'
           import os, plistlib
           with open('ExportOptions.plist', 'wb') as f:
